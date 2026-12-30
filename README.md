@@ -1,33 +1,46 @@
 # Meercata Documentation
 
-Public operator documentation for the Meercata project.
+**[Read the main changelog](CHANGELOG.md)** · [Development lifecycle](SDLC.md) · [Infrastructure](INFRASTRUCTURE.md) · [Operator workflows](WORKFLOWS.md)
 
-## Available manual
+Suricata inspects network traffic and raises alerts when it finds a match. Meercata helps operators run Suricata, check that monitoring is working and review those alerts.
 
-- [Meercata v1.00 - Windows Operations Manual (PDF)](manuals/windows/Meercata_Windows_Operations_Manual_v1.00.pdf)
+## Two versions, two platforms
 
-The Windows v1.00 source repository is maintained separately and is not included here. The public manual contains operating instructions, troubleshooting guidance, command references, maintenance procedures, and an operator cheat sheet.
+| Version | Platform | What operators can do |
+| --- | --- | --- |
+| [Meercata v1.00](CHANGELOG.md#meercata-v100) | Windows | Check the service, watch live events and keep a readable record for investigation. |
+| [Meercata v2.00](CHANGELOG.md#meercata-v200) | Debian Linux | Manage capture, check sensor health, forward selected alerts and verify recovery after an interruption. |
 
-## Windows v1.00 prerequisites
+**Latest milestone · 30 December 2026.** The [dev37 development build](CHANGELOG.md#meercata-v200) lets operators check for missed traffic and optionally share details about the network being monitored. Windows v1.00 remains a separate release.
 
-Install the components in this order before starting Meercata:
+Both versions support intrusion detection (IDS), which observes traffic and raises alerts. Intrusion prevention (IPS) can also block traffic. The [infrastructure overview](INFRASTRUCTURE.md) explains which capabilities have been tested on each platform.
 
-1. Python 3.10 or newer, available in `PATH`.
-2. Npcap with its driver running.
-3. Suricata for Windows with `suricata.exe`, a readable `suricata.yaml`, valid rules, and EVE JSON output enabled.
-4. Meercata v1.00, followed by **Check requirements** from an elevated launch.
+## Find your starting point
 
-Passive IDS requires Suricata and Npcap. Windows inline IPS additionally requires a Suricata build with WinDivert support. Meercata does not install these dependencies automatically.
+| If you want to know… | Start here |
+| --- | --- |
+| What changed, when, and why did it matter? | [Milestones for both versions](CHANGELOG.md) |
+| How does a field observation become a tested release? | [Software development lifecycle](SDLC.md) |
+| Which information stays on the sensor and what can it share? | [Infrastructure and information flow](INFRASTRUCTURE.md) |
+| How do I review an alert, connect a sensor or handle an interruption? | [Day-to-day workflows](WORKFLOWS.md) |
 
-## Public-release sanitization
+## Operator references
 
-The published PDF uses RFC 5737 documentation addresses from `203.0.113.0/24` in examples. Local usernames, credentials, tokens, raw logs, alert evidence, and private configuration files are not included.
+- [Windows v1.00 Operations Manual (PDF)](manuals/windows/Meercata_Windows_Operations_Manual_v1.00.pdf) covers setup, daily operation, troubleshooting and maintenance.
+- The [Meercata project](https://github.com/krepev3/Meercata) includes the Windows and Debian Linux editions. The earlier Bash project has a separate history.
 
-## Platforms
+<details>
+<summary>Windows v1.00 installation order</summary>
 
-- Meercata v1.00: Windows-based OS
-- Meercata Bash: Linux-based OS, published in its own repository
+1. Install Python 3.10 or newer and make it available on the system path.
+2. Install Npcap and confirm its driver is running.
+3. Install Suricata for Windows with a readable configuration, valid rules and event logging enabled.
+4. Launch Meercata v1.00 as administrator and select **Check requirements**.
+
+Install these dependencies separately. The manual uses example network addresses reserved for documentation.
+
+</details>
 
 ## License
 
-No licence file is included yet. Public visibility does not by itself grant reuse, modification, or redistribution rights.
+This documentation repository has no license file. Public visibility alone does not grant permission to reuse, modify or redistribute its contents.
